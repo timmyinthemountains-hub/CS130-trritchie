@@ -2,8 +2,8 @@
     StdIO Lab
     Printing ASCII Art Using Standard Input/Output
     
-    Updated By: <T>
-    Date: <FIXME>
+    Updated By: <Timmy Ritchie>
+    Date: <9/15/2026>
     
     This program produces an ASCII art on the console using C++ std IO.
 

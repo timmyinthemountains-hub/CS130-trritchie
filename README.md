@@ -21,11 +21,11 @@ ________________________________________________________________________________
 _______________________________________________________________________________________________________________
 # Labs
 ## Lab #1
-| Name | Value |
+| Name | ASCII Art |
 | --- | --- |
-| Name: | FIXME |
-| Description: | FIXME |
-| Due Date: | FIXME |
-| Status: | FIXME (In Progress, Finished, Not Started, etc...) |
-| Location: | <provide GitHub link to assignment once you've pushed it> |
-| Notes: | FIXME |
+| Name: | Timothy Ritchie |
+| Description: | ASCII Art Lab |
+| Due Date: | 09/24/2026 |
+| Status: | done |
+| Location: | https://zany-system-vpgx4q59v74pcwp4x.github.dev/ |
+| Notes: | none |

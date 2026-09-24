@@ -26,6 +26,6 @@ ________________________________________________________________________________
 | Name: | Timothy Ritchie |
 | Description: | ASCII Art Lab |
 | Due Date: | 09/24/2026 |
-| Status: | done |
-| Location: | https://zany-system-vpgx4q59v74pcwp4x.github.dev/ |
-| Notes: | none |
+| Status: | completed |
+| Location: | https://github.com/timmyinthemountains-hub/CS130-trritchie/blob/main/README.md |
+| Notes: | Lab is under L1 |

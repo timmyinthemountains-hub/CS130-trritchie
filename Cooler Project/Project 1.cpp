@@ -1,6 +1,5 @@
 #include <iostream>
 #include <cassert>
-#include <string>
 #include "Cooler_object.h"
 
 using namespace std;

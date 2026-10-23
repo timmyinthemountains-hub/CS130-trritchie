@@ -1,0 +1,66 @@
+#include <iostream>
+#include <cassert>
+#include <cmath> // Timmy's addition #1
+
+using namespace std;
+
+const double m3_per_liter = 0.001;
+const double liters_per_quart = 0.946352946; // Timmy's addition #2
+
+void test();
+
+double quarts_to_m3(double quarts); // Timmy
+double liters_to_m3(double liters); // Keenan
+double in3_to_m3(double in3); // Max
+
+double m3_to_12ozcans(double m3); // Isaac
+double m3_to_in3(double m3); // Shyloh
+double m3_to_quarts(double quarts); // Brady
+
+double degf_to_degC(double degf); // Mikey
+double degc_to_degf(double degc); // Sam
+
+double m3ice_to_kg(double m3ice); // Lucas
+double m3H2O_to_kg(double m3H2O); // Aidan
+double m3air_to_kg(double m3air); // Gavin
+
+int main()
+{
+    test();
+   
+    double m3_of_liters;
+
+    cout << "Enter number of liters: ";
+    cin >> m3_of_liters;
+
+    cout << "You have " << liters_to_m3(m3_of_liters)
+        << " cubic meters." << endl;
+
+    return 0;
+}
+
+double quarts_to_m3(double quarts) // Timmy's addition #3
+{ // Timmy's addition #4
+    // Converts US liquid quarts to cubic meters // Timmy's addition #5
+    return quarts * liters_per_quart * m3_per_liter; // Timmy's addition #6
+} // Timmy's addition #7
+
+double liters_to_m3(double liters)
+{
+    // Converts liters to cubic meters
+    return liters*m3_per_liter;
+}
+
+void test()
+{
+    double error = 10e-6;
+
+    assert( abs(liters_to_m3(1) - 0.001) < error);
+    cerr << "liters to m3 works" << endl;
+
+    assert(abs(quarts_to_m3(1) - 0.000946352946) < error); // Timmy's addition #7
+    cerr << "quarts to m3 works" << endl; // Timmy's addition #8
+
+    cerr << "All tests passed!" << endl;
+}
+Add your conversion function and constant.

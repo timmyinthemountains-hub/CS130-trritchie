@@ -17,8 +17,8 @@ const double waterHeatCapacity = 4184;
 const double airHeatCapacity = 1005;
 const double heatOfFusion = 333550;
 
-// Function prototypes.
 void test();
+
 double liters_to_m3(double liters);
 double degF_to_degC(double degF);
 double degC_to_degF(double degC);
@@ -26,10 +26,11 @@ double getNumber(string message);
 double getPositiveNumber(string message);
 double getTemperature(string item);
 double volumeInput();
+
 void iceInput(double &iceVolume, double &iceMass, double &iceTemp);
 void canInput(int &cans, double &drinkVolume, double &drinkMass, double &drinkTemp);
-void coolerSpace(double coolerVolume, double iceVolume, double drinkVolume,
-                 double &airVolume, double &airMass);
+void coolerSpace(double coolerVolume, double iceVolume, double drinkVolume, double &airVolume, double &airMass);
+
 double iceEnergy(double iceMass, double iceTemp);
 double contentsEnergy(double airMass, double drinkMass, double drinkTemp);
 double tempFinal(double iceMass, double iceTemp, double drinkMass, double drinkTemp, double airMass);
@@ -37,32 +38,25 @@ double tempFinal(double iceMass, double iceTemp, double drinkMass, double drinkT
 int main()
 {
     test();
-
     double coolerVolume = volumeInput();
     double iceVolume, iceMass, iceTemp;
     iceInput(iceVolume, iceMass, iceTemp);
-
     int cans;
     double drinkVolume, drinkMass, drinkTemp;
     canInput(cans, drinkVolume, drinkMass, drinkTemp);
-
-    // The empty space is filled with air at 100 F.
     double airVolume, airMass;
     coolerSpace(coolerVolume, iceVolume, drinkVolume, airVolume, airMass);
-
     if (airVolume <= 0)
     {
         cout << "There is no additional space in the cooler. Goodbye!\n";
         return 0;
     }
-
     double totalHeat = contentsEnergy(airMass, drinkMass, drinkTemp)
-                     - iceEnergy(iceMass, iceTemp);
-
+    - iceEnergy(iceMass, iceTemp);
     cout << "\n--- INITIAL COOLER CONTENTS ---\n";
     cout << "Cooler: " << coolerVolume / m3_per_in3 << " cubic inches\n";
     cout << "Ice: " << iceMass / kg_per_lb << " pounds, "
-         << iceVolume / m3_per_in3 << " cubic inches\n";
+    << iceVolume / m3_per_in3 << " cubic inches\n";
     cout << "Ice temperature: " << iceTemp << " C ("
          << degC_to_degF(iceTemp) << " F)\n";
     cout << "Drinks: " << cans << " 12-oz cans, "
@@ -72,17 +66,12 @@ int main()
          << degC_to_degF(drinkTemp) << " F)\n";
     cout << "Remaining air: " << airVolume / m3_per_in3
          << " cubic inches at 100 F (" << degF_to_degC(100) << " C)\n";
-
     cout << "\n--- RESULTS ---\n";
-
     if (totalHeat < 0)
     {
         double coolingLeft = -totalHeat;
-
         cout << "The ice did not completely melt.\n";
         cout << "Remaining cooling power: " << coolingLeft << " Joules\n";
-
-        // Additional cans are calculated for drinks initially above 0 C.
         if (drinkTemp > 0)
         {
             double heatPerCan = 12 * m3_per_oz * waterDensity

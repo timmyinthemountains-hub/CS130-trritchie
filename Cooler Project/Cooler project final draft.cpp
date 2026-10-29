@@ -1,11 +1,10 @@
-	// Name: Timmy Ritchie
-	// Date: October 22, 2026
-	// Description: Calculate the final temperature of the cooler.
+// Name: Timmy Ritchie
+	// Date: October 28, 2026
+	// Description: Calculate the final temperature of a cooler or its remaining cooling power.
 
 	#include <iostream>
 	#include <cassert>
 	#include <string>
-
 	using namespace std;
 
 	const double m3_per_liter = 0.001;
@@ -27,16 +26,16 @@
 	double degC_to_degF(double degC);
 	double getNumber(string message);
 	double getPositiveNumber(string message);
-	double getTemperature(string item);
+	double getTemperature(string item, string unitQuestion, string temperatureQuestion);
 	double volumeInput();
 	void iceInput(double &iceVolume, double &iceMass, double &iceTemp);
 	void canInput(int &cans, double &drinkVolume, double &drinkMass, double &drinkTemp);
 	void coolerSpace(double coolerVolume, double iceVolume, double drinkVolume,
 	                 double &airVolume, double &airMass);
 	double iceEnergy(double iceMass, double iceTemp);
-	double contentsEnergy(double airMass, double drinkMass, double drinkTemp);
+	double contentsEnergy(double airMass, double drinkMass, double drinkTemp, double airTemp);
 	double tempFinal(double iceMass, double iceTemp, double drinkMass,
-	                 double drinkTemp, double airMass);
+	                 double drinkTemp, double airMass, double airTemp);
 
 	int main()
 	{
@@ -45,6 +44,10 @@
 	    double coolerVolume = volumeInput();
 	    double iceVolume, iceMass, iceTemp;
 	    iceInput(iceVolume, iceMass, iceTemp);
+
+	    double airTemp = getTemperature("air",
+	        "Please choose the temperature units for the initial air temperature of the cooler (outside air temperature), Fahrenheit (F) or Celsius (C): ",
+	        "Please enter the initial temperature of the cooler (outside air temperature): ");
 
 	    int cans;
 	    double drinkVolume, drinkMass, drinkTemp;
@@ -59,7 +62,7 @@
 	        return 0;
 	    }
 
-	    double totalHeat = contentsEnergy(airMass, drinkMass, drinkTemp)
+	    double totalHeat = contentsEnergy(airMass, drinkMass, drinkTemp, airTemp)
 	                     - iceEnergy(iceMass, iceTemp);
 
 	    cout << "\n--- LET'S SEE WHAT WE'RE WORKING WITH ---\n";
@@ -74,7 +77,8 @@
 	    cout << "Drink temperature: " << drinkTemp << " C ("
 	         << degC_to_degF(drinkTemp) << " F)\n";
 	    cout << "Remaining air: " << airVolume / m3_per_in3
-	         << " cubic inches at 100 F (" << degF_to_degC(100) << " C)\n";
+	         << " cubic inches at " << airTemp << " C ("
+	         << degC_to_degF(airTemp) << " F)\n";
 
 	    cout << "\n--- THE VERDICT ---\n";
 
@@ -82,7 +86,7 @@
 	    {
 	        double coolingLeft = -totalHeat;
 
-	        cout << "Your ice survived! Drinks are still chillin'!\n";
+	        cout << "Your ice survived! Still chillin'!\n";
 	        cout << "Remaining cooling power: " << coolingLeft << " Joules\n";
 
 	        if (drinkTemp > 0)
@@ -105,14 +109,15 @@
 	    }
 	    else
 	    {
-	        double finalTemp = tempFinal(iceMass, iceTemp, drinkMass, drinkTemp, airMass);
+	        double finalTemp = tempFinal(iceMass, iceTemp, drinkMass, drinkTemp, airMass, airTemp);
 
 	        cout << "RIP ice cubes... You had one job!\n";
 	        cout << "Final temperature: " << finalTemp << " C ("
 	             << degC_to_degF(finalTemp) << " F)\n";
 	    }
 
-	    cout << "\nDon't drink and drive... and don't forget your helmet!\n";
+	    cout << "\nOutputs are theoretically based on a perfect cooler and are not practical in real-world conditions.\n";
+	    cout << "Don't drink and drive... Please recycle... and don't forget your helmet!\n";
 	    return 0;
 	}
 
@@ -193,7 +198,7 @@
 	}
 
 	// Gets a temperature in Fahrenheit or Celsius and returns Celsius.
-	double getTemperature(string item)
+	double getTemperature(string item, string unitQuestion, string temperatureQuestion)
 	{
 	    string unit;
 	    double temperature;
@@ -201,13 +206,12 @@
 
 	    do
 	    {
-	        cout << "Please choose " << item
-	             << " temperature units, Fahrenheit (F) or Celsius (C): ";
+	        cout << unitQuestion;
 	        cin >> unit;
 
 	        if (unit == "F" || unit == "f" || unit == "C" || unit == "c")
 	        {
-	            temperature = getNumber("Please enter the initial temperature: ");
+	            temperature = getNumber(temperatureQuestion);
 
 	            if (unit == "F" || unit == "f")
 	                temperature = degF_to_degC(temperature);
@@ -236,12 +240,12 @@
 
 	    do
 	    {
-	        cout << "Please select quarts (q), liters (l), or cubic inches (in3): ";
+	        cout << "Please select the unit of volume for your cooler: quarts (q), liters (l), or cubic inches (in3): ";
 	        cin >> unit;
 
 	        if (unit == "q" || unit == "l" || unit == "in3")
 	        {
-	            double volume = getPositiveNumber("Please enter the volume of the cooler: ");
+	            double volume = getPositiveNumber("Please enter the volume of the cooler in the unit that you previously selected: ");
 
 	            if (unit == "q")
 	                return volume * m3_per_quart;
@@ -257,12 +261,14 @@
 	    } while (true);
 	}
 
-	// Gets the ice amount and temperature, then converts them to appropriate units.
+	// Gets the ice amount and temperature, then converts them to SI units.
 	void iceInput(double &iceVolume, double &iceMass, double &iceTemp)
 	{
-	    iceMass = getPositiveNumber("Please enter the amount of ice in pounds: ") * kg_per_lb;
+	    iceMass = getPositiveNumber("Please enter the amount of ice that you are putting in the cooler in pounds: ") * kg_per_lb;
 	    iceVolume = iceMass / iceDensity;
-	    iceTemp = getTemperature("ice");
+	    iceTemp = getTemperature("ice",
+	        "Please choose the temperature units for the initial temperature of the ice, Fahrenheit (F) or Celsius (C): ",
+	        "Please enter the initial temperature of the ice: ");
 	}
 
 	// Gets the number of cans and their temperature, volume, and weight.
@@ -272,7 +278,7 @@
 
 	    do
 	    {
-	        count = getPositiveNumber("Please enter the number of 12-oz cans: ");
+	        count = getPositiveNumber("Please enter the number of 12-oz cans that you will be putting in the cooler: ");
 
 	        if (count > 1000000000 || count != int(count))
 	            cout << "Please enter a positive whole number of cans. Half a can doesn't count!\n";
@@ -282,7 +288,9 @@
 	    cans = count;
 	    drinkVolume = cans * 12 * m3_per_oz;
 	    drinkMass = drinkVolume * waterDensity;
-	    drinkTemp = getTemperature("cans");
+	    drinkTemp = getTemperature("cans",
+	        "Please choose the can's temperature units, Fahrenheit (F) or Celsius (C): ",
+	        "Please enter the initial temperature of the cans: ");
 	}
 
 	// Calculates the space and weight of the air in the cooler.
@@ -301,19 +309,19 @@
 	}
 
 	// Calculates the heat given off by the drinks and air cooling to 0 C.
-	double contentsEnergy(double airMass, double drinkMass, double drinkTemp)
+	double contentsEnergy(double airMass, double drinkMass, double drinkTemp, double airTemp)
 	{
-	    return airMass * airHeatCapacity * degF_to_degC(100)
+	    return airMass * airHeatCapacity * airTemp
 	         + drinkMass * waterHeatCapacity * drinkTemp;
 	}
 
 	// Calculates the final temperature using the assignment formula.
 	double tempFinal(double iceMass, double iceTemp, double drinkMass,
-	                 double drinkTemp, double airMass)
+	                 double drinkTemp, double airMass, double airTemp)
 	{
 	    return (iceMass * waterHeatCapacity * iceTemp
 	          + drinkMass * waterHeatCapacity * drinkTemp
-	          + airMass * airHeatCapacity * degF_to_degC(100))
+	          + airMass * airHeatCapacity * airTemp)
 	         / (iceMass * waterHeatCapacity + drinkMass * waterHeatCapacity
 	          + airMass * airHeatCapacity);
 	}
@@ -336,7 +344,7 @@
 	    return degC * 9.0 / 5.0 + 32;
 	}
 
-	// Runs the conversion checks.
+	// Runs the conversion checks from class.
 	void test()
 	{
 	    assert(liters_to_m3(1) == 0.001);

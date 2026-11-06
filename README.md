@@ -19,6 +19,19 @@ ________________________________________________________________________________
 | Location: | <provide GitHub link to assignment> |
 | Notes: In Progress
 _______________________________________________________________________________________________________________
+## MATLAB Homework #1 - Projectile Motion
+
+| Name | Value |
+| --- | --- |
+| Name: | Timothy Ritchie |
+| Description: | Projectile Motion Calculations and Graphs |
+| Software: | GNU Octave |
+| Status: | Completed |
+| Script: | [MATLAB Projectile Motion Code](MATLAB%20folder/MATLAB_HW_1_Projectile_Motion.m) |
+| Screenshot: | [Projectile Motion Results](MATLAB%20folder/matlab%20hw%201%20Screenshot.png) |
+| Notes: | Calculates flight time, maximum height, and horizontal distance in meters and feet. Generates a 10x10 distance table and two graphs. |
+
+_______________________________________________________________________________________________________________
 # Labs
 ## Lab #1
 | Name | ASCII Art |

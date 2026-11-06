@@ -67,15 +67,14 @@ table_velocities = linspace(0, 50, 10); % m/s
 distance_table = sind(2 * table_angles) * ...
                  (table_velocities .^ 2) / gravity; % meters
 
-% Display angles, velocities, and the distance table.
-disp('Launch angles in degrees (rows):');
-disp(table_angles);
+% Add angle and velocity headings to the distance table.
+labeled_table = [0, table_velocities; table_angles, distance_table];
 
-disp('Muzzle velocities in m/s (columns):');
-disp(table_velocities);
-
-disp('10 x 10 Distance Table (meters):');
-disp(distance_table);
+% Display the labeled distance table.
+disp('Projectile Distance Table (meters)');
+disp('First row = Muzzle Velocity (m/s)');
+disp('First column = Launch Angle (degrees)');
+disp(labeled_table);
 
 %% Calculate Required Velocity for 30 Meters
 
@@ -86,7 +85,7 @@ plot_angles = linspace(5, 85, 100); % degrees
 
 % Calculate required muzzle velocity at each angle.
 required_velocity = sqrt(target_distance * gravity ./ ...
-                    sind(2 * plot_angles)); % m/s45
+                    sind(2 * plot_angles)); % m/s
 
 %% Plot Required Velocity vs Angle
 

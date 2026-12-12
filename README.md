@@ -32,25 +32,18 @@
 | --- | --- |
 | Name | Conversion Quiz |
 | Description | Class conversion quiz. |
-| Due Date | TBD |
-| Status | Verify |
 | Location | [Conversion Quiz](Assignments/Conversion%20Quiz/) |
-| Self Grade | TBD |
-| Notes | |
 
 ## Linux Quiz
 
 | Name | Value |
 | --- | --- |
 | Name | Linux Quiz |
-| Description | Introduction to Linux and terminal commands. |
-| Due Date | TBD |
-| Status | Verify |
+| Description | Introduction to Linux commands. |
 | Location | [Linux Quiz](Linux-Quiz/) |
 | Text File | [CatCopy.txt](Linux-Quiz/CatCopy.txt) |
 | Screenshot 1 | [Screenshot 1](Linux-Quiz/Screenshot%202026-08-25%20152418.png) |
 | Screenshot 2 | [Screenshot 2](Linux-Quiz/Screenshot%202026-08-25%20152804.png) |
-| Self Grade | TBD |
 | Notes | Practiced using commands in the Linux terminal. |
 
 ---
@@ -61,12 +54,9 @@
 
 | Name | Value |
 | --- | --- |
-| Name | Cooler Project |
-| Description | C++ program that calculates the final temperature of the contents inside a cooler. |
-| Due Date | TBD |
-| Status | Verify |
+| Name | Cooler-Calc-2000! |
+| Description | C++ program that calculates the final temperature of the contents inside a cooler based on user inputs. |
 | Location | [Cooler Project](Cooler%20Project/) |
-| Self Grade | TBD |
 | Notes | Used functions, user inputs, heat transfer equations, and unit conversions to calculate the final temperature. |
 
 ---
@@ -79,27 +69,21 @@
 | --- | --- |
 | Name | Projectile Motion |
 | Description | Projectile motion calculations and graphs. |
-| Software | GNU Octave |
-| Due Date | TBD |
-| Status | Completed |
+| Software | Octave |
 | Location | [MATLAB Folder](MATLAB%20folder/) |
 | Script | [Projectile Motion Code](MATLAB%20folder/MATLAB_HW_1_Projectile_Motion.m) |
 | Screenshot | [Projectile Motion Results](MATLAB%20folder/Matlab_hw_1_Screenshot.png) |
-| Self Grade | TBD |
-| Notes | Calculates flight time, maximum height, and horizontal distance in meters and feet. Generates a 10x10 distance table and two graphs. |
+| Notes | Calculates flight time, maximum height, and horizontal distance in meters and feet.|
 
 ## MATLAB Homework #2 - Functions
 
 | Name | Value |
 | --- | --- |
 | Name | MATLAB Homework 2 |
-| Description | Three programs using MATLAB functions to solve engineering and mathematical problems. |
+| Description | Three programs using MATLAB functions to solve engineering problems and math functions. |
 | Software | GNU Octave |
-| Due Date | TBD |
-| Status | Verify |
 | Location | [MATLAB Folder](MATLAB%20folder/) |
 | Screenshot | [Homework 2 Results](MATLAB%20folder/Matlab_hw_2_screenshot.png) |
-| Self Grade | TBD |
 
 ### Function #1 - System of Three Linear Equations
 
@@ -108,16 +92,16 @@
 | Name | System of Three Linear Equations |
 | Description | Solves a system of three equations with three unknowns using Ax = B. |
 | Script | [Function 1 Code](MATLAB%20folder/MATLAB_HW_2_%231_sys_3_lin_eq.m) |
-| Notes | Uses matrices and the backslash operator to solve for x, y, and z. |
+| Notes | Used matrix's to solve for x, y, and z. |
 
 ### Function #2 - Area Under a Curve
 
 | Name | Value |
 | --- | --- |
 | Name | Area Under a Curve |
-| Description | Calculates the area under a curve over a given interval. |
+| Description | Calculates the area under a curve in an interval. |
 | Script | [Function 2 Code](MATLAB%20folder/MATLAB_HW_2_%232_area_under_curve.m) |
-| Notes | Compares results using integral(), trapz(), and the antiderivative. |
+| Notes | Compares results using an integral, trapzoid rule, and an antiderivative. |
 
 ### Function #3 - Plotting Ice Melting Data
 
@@ -141,7 +125,6 @@
 | Due Date | 09/24/2026 | |
 | Location | [Lab 1 Folder](Labs/L1/) |
 | Script | [ASCII Art Code](Labs/L1/ASCII_Art_Lab.cpp) |
-| Self Grade | TBD |
 | Notes | Practiced using strings, cin, cout, getline(), and text formatting. Created ASCII art of a light bulb and a sailboat. |
 
 ---

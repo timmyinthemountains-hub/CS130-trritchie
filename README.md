@@ -1,4 +1,4 @@
-# CS130-tritchie
+# CS130-trritchie
 
 | Name | Value |
 | --- | --- |

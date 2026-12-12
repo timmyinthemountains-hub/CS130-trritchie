@@ -124,7 +124,8 @@ int main()
     return 0;
 }
 
-// Checks what the user typed and turns it into a number.
+// Checks what the user typed and turns it into a number if they typed a valid number in.
+
 double getNumber(string message)
 {
     string entry;
@@ -144,7 +145,6 @@ double getNumber(string message)
         bool decimal = false, digitFound = false;
         valid = true;
 
-        // The extra space tells the loop where to stop checking characters.
         entry = entry + " ";
 
         for (int i = 0; entry[i] != ' '; i++)
@@ -185,7 +185,8 @@ double getNumber(string message)
     return sign * number / divisor;
 }
 
-// Keeps asking until the user enters a number greater than zero. forever and ever and ever.
+// Keeps asking until the user enters a number greater than zero. forever and ever and ever and ever and ever.
+
 double getPositiveNumber(string message)
 {
     double number;
@@ -202,7 +203,8 @@ double getPositiveNumber(string message)
     return number;
 }
 
-// Gets a temperature in Fahrenheit or Celsius and returns it in Celsius.
+// Gets a temperature in Fahrenheit or Celsius and returns it in Celsius because all the scientists's said so...
+
 double getTemperature(string item, string unitQuestion, string temperatureQuestion)
 {
     string unit;
@@ -243,7 +245,8 @@ double getTemperature(string item, string unitQuestion, string temperatureQuesti
     return temperature;
 }
 
-// Gets the cooler volume and converts it into cubic meters.
+// Gets the cooler's volume and converts it into cubic meters.
+
 double volumeInput()
 {
     string unit;
@@ -272,6 +275,7 @@ double volumeInput()
 }
 
 // Gets the ice amount and temperature, then converts them to fancy science people units.
+
 void iceInput(double &iceVolume, double &iceMass, double &iceTemp)
 {
     iceMass = getPositiveNumber("Please enter the amount of ice that you are putting in the cooler in pounds: ") * kg_per_lb;
@@ -282,6 +286,7 @@ void iceInput(double &iceVolume, double &iceMass, double &iceTemp)
 }
 
 // Gets the number of cans and their temperature, volume, and weight.
+
 void canInput(int &cans, double &drinkVolume, double &drinkMass, double &drinkTemp)
 {
     double count;
@@ -304,6 +309,7 @@ void canInput(int &cans, double &drinkVolume, double &drinkMass, double &drinkTe
 }
 
 // Calculates the internal space and weight of the air in the cooler.
+
 void coolerSpace(double coolerVolume, double iceVolume, double drinkVolume,
                  double &airVolume, double &airMass)
 {
@@ -312,6 +318,7 @@ void coolerSpace(double coolerVolume, double iceVolume, double drinkVolume,
 }
 
 // Calculates the energy needed to warm the ice to 0 C and melt it.
+
 double iceEnergy(double iceMass, double iceTemp)
 {
     return iceMass * iceHeatCapacity * (0 - iceTemp)
@@ -319,6 +326,7 @@ double iceEnergy(double iceMass, double iceTemp)
 }
 
 // Calculates the heat given off by the drinks and air cooling to 0 C.
+
 double contentsEnergy(double airMass, double drinkMass, double drinkTemp, double airTemp)
 {
     return airMass * airHeatCapacity * airTemp
@@ -326,6 +334,7 @@ double contentsEnergy(double airMass, double drinkMass, double drinkTemp, double
 }
 
 // Calculates the final temperature using the assignment formula.
+
 double tempFinal(double iceMass, double iceTemp, double drinkMass,
                  double drinkTemp, double airMass, double airTemp)
 {
@@ -337,24 +346,28 @@ double tempFinal(double iceMass, double iceTemp, double drinkMass,
 }
 
 // Changes liters into cubic meters.
+
 double liters_to_m3(double liters)
 {
     return liters * m3_per_liter;
 }
 
 // Changes Fahrenheit into Celsius.
+
 double degF_to_degC(double degF)
 {
     return (degF - 32) * 5.0 / 9.0;
 }
 
 // Changes Celsius into Fahrenheit.
+
 double degC_to_degF(double degC)
 {
     return degC * 9.0 / 5.0 + 32;
 }
 
 // Runs the conversion checks.
+
 void test()
 {
     assert(liters_to_m3(1) == 0.001);

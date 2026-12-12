@@ -21,24 +21,10 @@
 | Name | Value |
 | --- | --- |
 | Name | GitHub Repository Setup |
-| Description | Setting up GitHub and Visual Studio Code for class assignments. |
+| Description | Setting up GitHub for class assignments. |
 | Due Date | 08/25/2026 |
-| Status | Verify |
 | Location | [GitHub Repository](https://github.com/timmyinthemountains-hub/CS130-tritchie) |
-| Self Grade | TBD |
 | Notes | Created a repository to store assignments, labs, and projects. |
-
-## Hello World
-
-| Name | Value |
-| --- | --- |
-| Name | Hello World |
-| Description | Introductory C++ program. |
-| Due Date | TBD |
-| Status | Verify |
-| Location | [Hello World](Assignments/HelloWorld/) |
-| Self Grade | TBD |
-| Notes | Basic introduction to C++ and printing to the console. |
 
 ## Conversion Quiz
 

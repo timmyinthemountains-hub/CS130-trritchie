@@ -10,7 +10,7 @@
 | Instructor | Corin Chepko |
 | Mav Username | CS130-tritchie |
 | GitHub Username | timmyinthemountains-hub |
-| Repository | [CS130-tritchie](https://github.com/timmyinthemountains-hub/CS130-tritchie) |
+| Repository | [CS130-trritchie](https://github.com/timmyinthemountains-hub/CS130-trritchie) |
 
 ---
 
@@ -23,7 +23,7 @@
 | Name | GitHub Repository Setup |
 | Description | Setting up GitHub for class assignments. |
 | Due Date | 08/25/2026 |
-| Location | [GitHub Repository](https://github.com/timmyinthemountains-hub/CS130-tritchie) |
+| Location | [GitHub Repository](https://github.com/timmyinthemountains-hub/CS130-trritchie) |
 | Notes | Created a repository to store assignments, labs, and projects. |
 
 ## Conversion Quiz

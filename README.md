@@ -6,7 +6,7 @@
 | Instructor: | Corin Chepko |
 | Mav Username: CS130-trritchie
 | GitHub Username: timmyinthemountains-hub
-| Repository https://github.com/timmyinthemountains-hub/CS130-trritchie/codespaces
+| Repository https://github.com/timmyinthemountains-hub/CS130-trritchie
 _______________________________________________________________________________________________________________
 # Assignments
 ## Homework #1

@@ -152,8 +152,7 @@
 | --- | --- |
 | Name | 1 - Std IO Lab |
 | Description | Printing ASCII Art using standard input and output in C++. |
-| Due Date | 09/24/2026 |
-| Status | Code completed; submission requirements pending verification |
+| Due Date | 09/24/2026 | |
 | Location | [Lab 1 Folder](Labs/L1/) |
 | Script | [ASCII Art Code](Labs/L1/ASCII_Art_Lab.cpp) |
 | Self Grade | TBD |
